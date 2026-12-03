@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0F172A">
+    android:background="#070B14">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -10,85 +10,272 @@
         android:orientation="vertical"
         android:padding="16dp">
 
-        <TextView
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            android:text="@string/app_name"
-            android:textColor="#F9FAFB"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/app_name"
+                android:textColor="#F9FAFB"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_live"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="12dp"
+                android:paddingTop="5dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="5dp">
+
+                <View
+                    android:id="@+id/vDot"
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:background="@drawable/bg_dot" />
+
+                <TextView
+                    android:id="@+id/tvLive"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:text="অফলাইন"
+                    android:textColor="#94A3B8"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <FrameLayout
+                android:id="@+id/flHero"
+                android:layout_width="190dp"
+                android:layout_height="190dp"
+                android:background="@drawable/bg_ring1"
+                android:clickable="true"
+                android:focusable="true">
+
+                <FrameLayout
+                    android:layout_width="150dp"
+                    android:layout_height="150dp"
+                    android:layout_gravity="center"
+                    android:background="@drawable/bg_ring2">
+
+                    <FrameLayout
+                        android:layout_width="108dp"
+                        android:layout_height="108dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/bg_mic_btn">
+
+                        <ImageView
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/ic_mic_big" />
+                    </FrameLayout>
+                </FrameLayout>
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvHeroTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="শুরু করতে চাপুন"
+                android:textColor="#F9FAFB"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvHeroSub"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="ট্যাপ করলে শোনা শুরু হবে"
+                android:textColor="#94A3B8"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/llWave"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:layout_marginTop="14dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+            <View
+                android:layout_width="4dp"
+                android:layout_height="10dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/bg_bar_cyan" />
+            <View
+                android:layout_width="4dp"
+                android:layout_height="20dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/bg_bar_cyan" />
+            <View
+                android:layout_width="4dp"
+                android:layout_height="30dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/bg_bar_cyan" />
+            <View
+                android:layout_width="4dp"
+                android:layout_height="16dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/bg_bar_cyan" />
+            <View
+                android:layout_width="4dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/bg_bar_green" />
+            <View
+                android:layout_width="4dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/bg_bar_green" />
+            <View
+                android:layout_width="4dp"
+                android:layout_height="34dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/bg_bar_green" />
+            <View
+                android:layout_width="4dp"
+                android:layout_height="14dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/bg_bar_cyan" />
+            <View
+                android:layout_width="4dp"
+                android:layout_height="28dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/bg_bar_cyan" />
+            <View
+                android:layout_width="4dp"
+                android:layout_height="18dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/bg_bar_cyan" />
+            <View
+                android:layout_width="4dp"
+                android:layout_height="8dp"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="3dp"
+                android:layout_marginEnd="3dp"
+                android:background="@drawable/bg_bar_cyan" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tvChipMic"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_chip_bad"
+                android:paddingStart="12dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="6dp"
+                android:text="মাইক"
+                android:textColor="#FCA5A5"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tvChipAcc"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_chip_bad"
+                android:paddingStart="12dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="6dp"
+                android:text="Accessibility"
+                android:textColor="#FCA5A5"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_panel"
+            android:orientation="vertical"
+            android:padding="14dp">
 
         <TextView
-            android:id="@+id/tvStatus"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_card"
-            android:lineSpacingExtra="4dp"
-            android:padding="14dp"
-            android:textColor="#E5E7EB"
-            android:textSize="15sp" />
+            android:text="সর্বশেষ শোনা কথা"
+            android:textColor="#22D3EE"
+            android:textSize="12sp" />
 
         <TextView
+            android:id="@+id/tvHeard"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="6dp"
-            android:text="প্রথমবারের সেটআপ"
-            android:textColor="#94A3B8"
-            android:textSize="13sp" />
-
-        <Button
-            android:id="@+id/btnMic"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:background="@drawable/bg_step"
-            android:gravity="start|center_vertical"
-            android:minHeight="52dp"
-            android:padding="14dp"
-            android:stateListAnimator="@null"
-            android:text="১) মাইক্রোফোন ও নোটিফিকেশন পারমিশন দিন"
-            android:textAllCaps="false"
+            android:layout_marginTop="6dp"
+            android:text="-"
             android:textColor="#E5E7EB"
             android:textSize="14sp" />
+        </LinearLayout>
 
-        <Button
-            android:id="@+id/btnAppInfo"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:background="@drawable/bg_step"
-            android:gravity="start|center_vertical"
-            android:minHeight="52dp"
-            android:padding="14dp"
-            android:stateListAnimator="@null"
-            android:text="২) অ্যাপ ইনফো খুলুন (Restricted settings অনুমতি)"
-            android:textAllCaps="false"
-            android:textColor="#E5E7EB"
-            android:textSize="14sp" />
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_panel"
+            android:orientation="vertical"
+            android:padding="14dp">
 
-        <Button
-            android:id="@+id/btnAcc"
-            android:layout_width="match_parent"
+        <TextView
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="8dp"
-            android:background="@drawable/bg_step"
-            android:gravity="start|center_vertical"
-            android:minHeight="52dp"
-            android:padding="14dp"
-            android:stateListAnimator="@null"
-            android:text="৩) Accessibility সেটিংস খুলুন"
-            android:textAllCaps="false"
-            android:textColor="#E5E7EB"
-            android:textSize="14sp" />
+            android:text="সেটিংস"
+            android:textColor="#22D3EE"
+            android:textSize="12sp" />
 
         <Switch
             android:id="@+id/swAll"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:text="প্রতিটি বাক্য সঙ্গে সঙ্গে পাঠাও (ট্রিগার ছাড়া)"
+            android:layout_marginTop="10dp"
+            android:text="প্রতিটি বাক্য সঙ্গে সঙ্গে পাঠাও"
             android:textColor="#E5E7EB"
             android:textSize="14sp" />
 
@@ -97,15 +284,15 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:layout_marginBottom="4dp"
-            android:text="ট্রিগার শব্দ (কমা দিয়ে আলাদা করুন):"
+            android:text="ট্রিগার শব্দ (কমা দিয়ে আলাদা করুন)"
             android:textColor="#94A3B8"
-            android:textSize="13sp" />
+            android:textSize="12sp" />
 
         <EditText
             android:id="@+id/etTrigger"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_input"
+            android:background="@drawable/bg_field"
             android:inputType="text"
             android:padding="12dp"
             android:textColor="#F9FAFB"
@@ -115,60 +302,141 @@
             android:id="@+id/btnSave"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:background="@drawable/bg_secondary"
-            android:minHeight="48dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_save"
+            android:minHeight="46dp"
             android:stateListAnimator="@null"
             android:text="সেটিংস সেভ করুন"
             android:textAllCaps="false"
-            android:textColor="#E5E7EB"
+            android:textColor="#22D3EE"
             android:textSize="14sp" />
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:orientation="horizontal">
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_panel"
+            android:orientation="vertical"
+            android:padding="14dp">
 
-            <Button
-                android:id="@+id/btnStart"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="2"
-                android:background="@drawable/bg_start"
-                android:minHeight="54dp"
-                android:stateListAnimator="@null"
-                android:text="শোনা শুরু করুন"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="2dp"
+            android:text="প্রথমবারের সেটআপ"
+            android:textColor="#22D3EE"
+            android:textSize="12sp" />
 
-            <Button
-                android:id="@+id/btnStop"
+        <LinearLayout
+            android:id="@+id/btnMic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_row"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp">
+
+            <ImageView
+                android:id="@+id/ivStep1"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_circle" />
+
+            <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_stop"
-                android:minHeight="54dp"
-                android:stateListAnimator="@null"
-                android:text="বন্ধ করুন"
-                android:textAllCaps="false"
-                android:textColor="#FCA5A5"
-                android:textSize="15sp"
-                android:textStyle="bold" />
+                android:text="মাইক্রোফোন ও নোটিফিকেশন পারমিশন"
+                android:textColor="#E5E7EB"
+                android:textSize="14sp" />
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_chevron" />
         </LinearLayout>
 
-        <TextView
-            android:id="@+id/tvHeard"
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#1E2A44" />
+
+        <LinearLayout
+            android:id="@+id/btnAppInfo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:background="@drawable/bg_card"
-            android:padding="12dp"
-            android:text="সর্বশেষ শোনা কথা: -"
-            android:textColor="#94A3B8"
-            android:textSize="15sp" />
+            android:background="@drawable/bg_row"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp">
+
+            <ImageView
+                android:id="@+id/ivStep2"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_circle" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:text="অ্যাপ ইনফো খুলুন (Restricted settings অনুমতি)"
+                android:textColor="#E5E7EB"
+                android:textSize="14sp" />
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_chevron" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="#1E2A44" />
+
+        <LinearLayout
+            android:id="@+id/btnAcc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_row"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingTop="12dp"
+            android:paddingBottom="12dp">
+
+            <ImageView
+                android:id="@+id/ivStep3"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_circle" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_weight="1"
+                android:text="Accessibility সেটিংস খুলুন"
+                android:textColor="#E5E7EB"
+                android:textSize="14sp" />
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/ic_chevron" />
+        </LinearLayout>
+
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>
