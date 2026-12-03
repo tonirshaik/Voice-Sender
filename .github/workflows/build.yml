@@ -22,6 +22,19 @@ jobs:
         with:
           gradle-version: 8.9
 
+      - name: Prepare signing key
+        env:
+          KS_B64: ${{ secrets.VS_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.VS_KEYSTORE_PASS }}
+        run: |
+          if [ -n "$KS_B64" ] && [ -n "$KS_PASS" ]; then
+            echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/vs.jks"
+            echo "VS_KEYSTORE=$RUNNER_TEMP/vs.jks" >> "$GITHUB_ENV"
+            echo "VS_PASS=$KS_PASS" >> "$GITHUB_ENV"
+          else
+            echo "::warning::signing secrets missing, debug key will be used"
+          fi
+
       - name: Build debug APK
         run: gradle assembleDebug --no-daemon
 

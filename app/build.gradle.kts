@@ -22,4 +22,21 @@ android {
     kotlinOptions {
         jvmTarget = "1.8"
     }
+
+    val vsKeystore = System.getenv("VS_KEYSTORE")
+    if (vsKeystore != null && file(vsKeystore).exists()) {
+        signingConfigs {
+            create("fixed") {
+                storeFile = file(vsKeystore)
+                storePassword = System.getenv("VS_PASS")
+                keyAlias = "voicesender"
+                keyPassword = System.getenv("VS_PASS")
+            }
+        }
+        buildTypes {
+            getByName("debug") {
+                signingConfig = signingConfigs.getByName("fixed")
+            }
+        }
+    }
 }
