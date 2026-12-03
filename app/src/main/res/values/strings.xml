@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ভয়েস সেন্ডার</string>
+    <string name="app_name">Voice Sender</string>
     <string name="accessibility_desc">Messenger-এর মেসেজ বক্সে বাংলা ভয়েস থেকে পাওয়া টেক্সট বসায় এবং Send বাটনে ক্লিক করে। শুধু ব্যক্তিগত ব্যবহারের জন্য।</string>
 </resources>
