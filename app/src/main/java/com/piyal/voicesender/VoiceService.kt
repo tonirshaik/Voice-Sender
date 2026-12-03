@@ -44,6 +44,7 @@ class VoiceService : Service() {
     private var recognizer: SpeechRecognizer? = null
     private var wakeLock: PowerManager.WakeLock? = null
     private var buffer = ""
+    private var lastPartial = ""
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -111,7 +112,7 @@ class VoiceService : Service() {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, "bn-BD")
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, "bn-BD")
             putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
-            putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, false)
+            putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true)
             putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, packageName)
         }
         try {
@@ -132,7 +133,12 @@ class VoiceService : Service() {
         override fun onRmsChanged(rmsdB: Float) {}
         override fun onBufferReceived(buffer: ByteArray?) {}
         override fun onEndOfSpeech() {}
-        override fun onPartialResults(partialResults: Bundle?) {}
+        override fun onPartialResults(partialResults: Bundle?) {
+            val text = partialResults
+                ?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)
+                ?.firstOrNull()
+            if (!text.isNullOrBlank()) handlePartial(text)
+        }
         override fun onEvent(eventType: Int, params: Bundle?) {}
 
         override fun onResults(results: Bundle?) {
@@ -158,6 +164,23 @@ class VoiceService : Service() {
         }
     }
 
+    private fun handlePartial(raw: String) {
+        if (voiceOff || paused) return
+        val svc = SendAccessibilityService.instance ?: return
+        if (!svc.isTargetInForeground()) return
+        var t = raw.trim().trimEnd('.', '।', '!', '?', ',', ' ')
+        if (t.isEmpty()) return
+        val norm = t.lowercase().replace(" ", "")
+        if (norm in VOICE_ON || norm in VOICE_OFF || norm in CANCEL_WORDS) return
+        val hit = Prefs.triggers(this).firstOrNull { t.endsWith(it, ignoreCase = true) }
+        if (hit != null) t = t.dropLast(hit.length).trim()
+        if (t.isEmpty()) return
+        val shown = "$buffer $t".trim()
+        if (shown == lastPartial) return
+        lastPartial = shown
+        svc.typeAndSend(shown, false)
+    }
+
     fun setPausedState(p: Boolean) {
         if (!isRunning) return
         paused = p
@@ -174,6 +197,7 @@ class VoiceService : Service() {
 
     private fun handleText(raw: String) {
         onHeard?.invoke(raw)
+        lastPartial = ""
         val svc = SendAccessibilityService.instance ?: return
         if (!svc.isTargetInForeground()) {
             buffer = ""
@@ -184,12 +208,14 @@ class VoiceService : Service() {
         val norm = clean.lowercase().replace(" ", "")
         if (norm in VOICE_ON) {
             voiceOff = false
+            svc.typeAndSend(buffer, false)
             return
         }
         if (voiceOff) return
         if (norm in VOICE_OFF) {
             voiceOff = true
             buffer = ""
+            svc.typeAndSend("", false)
             return
         }
 
