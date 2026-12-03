@@ -22,7 +22,7 @@ class VoiceService : Service() {
     companion object {
         const val ACTION_STOP = "com.piyal.voicesender.STOP"
         private const val CHANNEL = "voice"
-        private const val CANCEL_WORD = "বাতিল"
+        private val CANCEL_WORDS = setOf("ডিলিট", "delete")
 
         @Volatile
         var isRunning = false
@@ -175,7 +175,7 @@ class VoiceService : Service() {
         val t = raw.trim()
         val clean = t.trimEnd('.', '।', '!', '?', ',', ' ')
 
-        if (clean == CANCEL_WORD) {
+        if (clean.lowercase() in CANCEL_WORDS) {
             buffer = ""
             svc.typeAndSend("", false)
             return
