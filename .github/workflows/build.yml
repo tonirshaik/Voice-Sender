@@ -8,6 +8,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
 
@@ -27,3 +29,13 @@ jobs:
         with:
           name: VoiceSender-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish latest APK as Release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk VoiceSender.apk
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest VoiceSender.apk --target "$GITHUB_SHA" --title "Build #${{ github.run_number }}" --notes "$MSG" --latest
