@@ -64,8 +64,29 @@ class SendAccessibilityService : AccessibilityService() {
         return pkg != null && pkg in TARGET_APPS
     }
 
+    private val typedHistory = ArrayDeque<String>()
+
+    /** আমরা সম্প্রতি যা বক্সে বসিয়েছি, তার মধ্যে এটা আছে কি না। */
+    fun isOurText(s: String): Boolean = typedHistory.contains(s.trim())
+
+    /** মেসেজ বক্সে এখন যে লেখা আছে ("" = খালি); বক্স না পেলে null। */
+    fun currentInputText(): String? {
+        val root = rootInActiveWindow ?: return null
+        val pkg = root.packageName?.toString()
+        if (pkg == null || pkg !in TARGET_APPS) return null
+        val input = findInput(root) ?: return null
+        if (input.isShowingHintText) return ""
+        val t = input.text?.toString() ?: ""
+        val h = input.hintText?.toString()
+        if (h != null && t == h) return ""
+        if (t.trim().lowercase() in setOf("message", "মেসেজ", "বার্তা")) return ""
+        return t
+    }
+
     /** টেক্সট মেসেজ বক্সে বসায়; send = true হলে Send বাটনে ক্লিক করে। */
     fun typeAndSend(text: String, send: Boolean) {
+        typedHistory.addLast(text.trim())
+        while (typedHistory.size > 8) typedHistory.removeFirst()
         handler.post { attempt(text, send, 0) }
     }
 

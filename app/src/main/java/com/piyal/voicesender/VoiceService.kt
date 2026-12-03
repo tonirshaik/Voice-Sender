@@ -164,10 +164,21 @@ class VoiceService : Service() {
         }
     }
 
+    /** বক্সের আসল লেখার সাথে মিলিয়ে নেয়: হাতে সেন্ড/মুছলে জমানো লেখা পরিষ্কার হয়। */
+    private fun syncBuffer(svc: SendAccessibilityService) {
+        val cur = svc.currentInputText()?.trim() ?: return
+        if (cur.isEmpty()) {
+            buffer = ""
+        } else if (!svc.isOurText(cur)) {
+            buffer = cur
+        }
+    }
+
     private fun handlePartial(raw: String) {
         if (voiceOff || paused) return
         val svc = SendAccessibilityService.instance ?: return
         if (!svc.isTargetInForeground()) return
+        syncBuffer(svc)
         var t = raw.trim().trimEnd('.', '।', '!', '?', ',', ' ')
         if (t.isEmpty()) return
         val norm = t.lowercase().replace(" ", "")
@@ -197,12 +208,14 @@ class VoiceService : Service() {
 
     private fun handleText(raw: String) {
         onHeard?.invoke(raw)
-        lastPartial = ""
         val svc = SendAccessibilityService.instance ?: return
         if (!svc.isTargetInForeground()) {
             buffer = ""
+            lastPartial = ""
             return
         }
+        syncBuffer(svc)
+        lastPartial = ""
         val t = raw.trim()
         val clean = t.trimEnd('.', '।', '!', '?', ',', ' ')
         val norm = clean.lowercase().replace(" ", "")
