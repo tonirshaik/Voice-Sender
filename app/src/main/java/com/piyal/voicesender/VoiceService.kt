@@ -26,6 +26,12 @@ class VoiceService : Service() {
 
         @Volatile
         var isRunning = false
+
+        @Volatile
+        var paused = false
+
+        @Volatile
+        var instance: VoiceService? = null
         var onHeard: ((String) -> Unit)? = null
     }
 
@@ -43,6 +49,8 @@ class VoiceService : Service() {
         }
         if (!isRunning) {
             isRunning = true
+            paused = false
+            instance = this
             startForegroundCompat()
             acquireWake()
             createRecognizer()
@@ -91,7 +99,7 @@ class VoiceService : Service() {
     }
 
     private fun listen() {
-        if (!isRunning) return
+        if (!isRunning || paused) return
         val i = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
             putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
             putExtra(RecognizerIntent.EXTRA_LANGUAGE, "bn-BD")
@@ -109,7 +117,7 @@ class VoiceService : Service() {
     }
 
     private fun restart(delayMs: Long) {
-        handler.postDelayed({ if (isRunning) listen() }, delayMs)
+        handler.postDelayed({ if (isRunning && !paused) listen() }, delayMs)
     }
 
     private val listener = object : RecognitionListener {
@@ -141,6 +149,19 @@ class VoiceService : Service() {
                 SpeechRecognizer.ERROR_SERVER -> restart(2000)
                 else -> restart(400)
             }
+        }
+    }
+
+    fun setPausedState(p: Boolean) {
+        if (!isRunning) return
+        paused = p
+        if (p) {
+            handler.removeCallbacksAndMessages(null)
+            recognizer?.cancel()
+            buffer = ""
+        } else {
+            createRecognizer()
+            listen()
         }
     }
 
@@ -179,6 +200,8 @@ class VoiceService : Service() {
 
     override fun onDestroy() {
         isRunning = false
+        paused = false
+        instance = null
         handler.removeCallbacksAndMessages(null)
         recognizer?.destroy()
         recognizer = null

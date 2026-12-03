@@ -22,12 +22,36 @@ class SendAccessibilityService : AccessibilityService() {
 
     private val handler = Handler(Looper.getMainLooper())
 
+    private var overlay: MicOverlay? = null
+    private var misses = 0
+    private val overlayPoll = object : Runnable {
+        override fun run() {
+            val o = overlay ?: return
+            val pkg = rootInActiveWindow?.packageName?.toString()
+            if (pkg != null && pkg in TARGET_APPS) {
+                misses = 0
+                o.refresh()
+                o.show()
+            } else {
+                misses++
+                if (misses >= 3) o.hide()
+            }
+            handler.postDelayed(this, 500)
+        }
+    }
+
     override fun onServiceConnected() {
         instance = this
+        overlay = MicOverlay(this)
+        handler.removeCallbacks(overlayPoll)
+        handler.post(overlayPoll)
     }
 
     override fun onUnbind(intent: Intent?): Boolean {
         instance = null
+        handler.removeCallbacks(overlayPoll)
+        overlay?.hide()
+        overlay = null
         return super.onUnbind(intent)
     }
 
