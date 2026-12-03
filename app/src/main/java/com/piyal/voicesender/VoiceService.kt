@@ -23,12 +23,17 @@ class VoiceService : Service() {
         const val ACTION_STOP = "com.piyal.voicesender.STOP"
         private const val CHANNEL = "voice"
         private val CANCEL_WORDS = setOf("ডিলিট", "delete")
+        private val VOICE_ON = setOf("ভয়েসঅন", "ভয়েজঅন", "ভয়সঅন", "ভইসঅন", "ভয়েসon", "voiceon")
+        private val VOICE_OFF = setOf("ভয়েসঅফ", "ভয়েজঅফ", "ভয়সঅফ", "ভইসঅফ", "ভয়েসoff", "voiceoff")
 
         @Volatile
         var isRunning = false
 
         @Volatile
         var paused = false
+
+        @Volatile
+        var voiceOff = false
 
         @Volatile
         var instance: VoiceService? = null
@@ -50,6 +55,7 @@ class VoiceService : Service() {
         if (!isRunning) {
             isRunning = true
             paused = false
+            voiceOff = false
             instance = this
             startForegroundCompat()
             acquireWake()
@@ -155,6 +161,7 @@ class VoiceService : Service() {
     fun setPausedState(p: Boolean) {
         if (!isRunning) return
         paused = p
+        voiceOff = false
         if (p) {
             handler.removeCallbacksAndMessages(null)
             recognizer?.cancel()
@@ -174,6 +181,17 @@ class VoiceService : Service() {
         }
         val t = raw.trim()
         val clean = t.trimEnd('.', '।', '!', '?', ',', ' ')
+        val norm = clean.lowercase().replace(" ", "")
+        if (norm in VOICE_ON) {
+            voiceOff = false
+            return
+        }
+        if (voiceOff) return
+        if (norm in VOICE_OFF) {
+            voiceOff = true
+            buffer = ""
+            return
+        }
 
         if (clean.lowercase() in CANCEL_WORDS) {
             buffer = ""
@@ -201,6 +219,7 @@ class VoiceService : Service() {
     override fun onDestroy() {
         isRunning = false
         paused = false
+        voiceOff = false
         instance = null
         handler.removeCallbacksAndMessages(null)
         recognizer?.destroy()

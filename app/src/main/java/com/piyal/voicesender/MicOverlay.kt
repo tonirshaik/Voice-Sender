@@ -92,7 +92,7 @@ class MicOverlay(private val ctx: Context) {
     }
 
     fun refresh() {
-        val on = VoiceService.isRunning && !VoiceService.paused
+        val on = VoiceService.isRunning && !VoiceService.paused && !VoiceService.voiceOff
         if (view.on != on) {
             view.on = on
             view.invalidate()
@@ -102,7 +102,11 @@ class MicOverlay(private val ctx: Context) {
     private fun onTap() {
         val svc = VoiceService.instance
         if (VoiceService.isRunning && svc != null) {
-            svc.setPausedState(!VoiceService.paused)
+            if (VoiceService.voiceOff) {
+                VoiceService.voiceOff = false
+            } else {
+                svc.setPausedState(!VoiceService.paused)
+            }
         } else {
             try {
                 ctx.startForegroundService(Intent(ctx, VoiceService::class.java))
