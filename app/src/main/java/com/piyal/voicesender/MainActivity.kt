@@ -24,6 +24,8 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+        window.statusBarColor = android.graphics.Color.parseColor("#0F172A")
+        window.navigationBarColor = android.graphics.Color.parseColor("#0F172A")
 
         tvStatus = findViewById(R.id.tvStatus)
         tvHeard = findViewById(R.id.tvHeard)
