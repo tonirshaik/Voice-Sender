@@ -147,6 +147,10 @@ class VoiceService : Service() {
     private fun handleText(raw: String) {
         onHeard?.invoke(raw)
         val svc = SendAccessibilityService.instance ?: return
+        if (!svc.isTargetInForeground()) {
+            buffer = ""
+            return
+        }
         val t = raw.trim()
         val clean = t.trimEnd('.', '।', '!', '?', ',', ' ')
 

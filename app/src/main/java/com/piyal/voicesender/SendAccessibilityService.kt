@@ -34,6 +34,12 @@ class SendAccessibilityService : AccessibilityService() {
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {}
     override fun onInterrupt() {}
 
+    /** এখন Messenger সামনে খোলা আছে কি না। */
+    fun isTargetInForeground(): Boolean {
+        val pkg = rootInActiveWindow?.packageName?.toString()
+        return pkg != null && pkg in TARGET_APPS
+    }
+
     /** টেক্সট মেসেজ বক্সে বসায়; send = true হলে Send বাটনে ক্লিক করে। */
     fun typeAndSend(text: String, send: Boolean) {
         handler.post { attempt(text, send, 0) }
