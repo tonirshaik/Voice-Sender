@@ -23,8 +23,8 @@ class VoiceService : Service() {
         const val ACTION_STOP = "com.piyal.voicesender.STOP"
         private const val CHANNEL = "voice"
         private val CANCEL_WORDS = setOf("ডিলিট", "delete")
-        private val VOICE_ON = setOf("ভয়েসঅন", "ভয়েজঅন", "ভয়সঅন", "ভইসঅন", "ভয়েসon", "voiceon")
-        private val VOICE_OFF = setOf("ভয়েসঅফ", "ভয়েজঅফ", "ভয়সঅফ", "ভইসঅফ", "ভয়েসoff", "voiceoff")
+        private val VOICE_ON = setOf("চালু", "চালুকরো", "শুরু", "ভয়েসঅন", "ভয়েজঅন", "ভয়সঅন", "ভইসঅন", "ভয়েসon", "voiceon")
+        private val VOICE_OFF = setOf("বন্ধ", "বন্ধকরো", "থামো", "চুপ", "ভয়েসঅফ", "ভয়েজঅফ", "ভয়সঅফ", "ভইসঅফ", "ভয়েসoff", "voiceoff")
 
         @Volatile
         var isRunning = false
